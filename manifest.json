@@ -1,0 +1,16 @@
+{
+    "name":  "Claude Meter",
+    "version":  "2026.12.02-1807",
+    "new_install_prompt_erase":  true,
+    "builds":  [
+                   {
+                       "chipFamily":  "ESP32-C3",
+                       "parts":  [
+                                     {
+                                         "offset":  0,
+                                         "path":  "firmware/claude-meter.bin"
+                                     }
+                                 ]
+                   }
+               ]
+}

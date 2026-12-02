@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Meter Installer</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.0.1/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--line:#e4e0d6;--text:#1f1e1c;--dim:#6b675e;--acc:#d9704b;--acc-ink:#fff;--ok:#1f8a5b;--warn:#a86a00;--code:#efebe2}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1e1c;--line:#33312d;--text:#f3f1ea;--dim:#a8a59b;--acc:#e87b55;--acc-ink:#1a0f0a;--ok:#4cc38a;--warn:#ffc030;--code:#2a2926}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin-bottom:28px}
+.screen{width:200px;height:200px;border-radius:50%;background:#000;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 8px #2a2926,0 12px 30px rgba(0,0,0,.25)}
+.screen img{width:84%;image-rendering:auto}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px}
+.ver{color:var(--dim);font-size:14px}
+.cta{margin-top:18px}
+esp-web-install-button button,.btn{font:inherit;font-weight:600;font-size:17px;padding:12px 26px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+esp-web-install-button button:hover{filter:brightness(1.07)}
+.note{margin-top:10px;font-size:13px;color:var(--dim)}
+.alert{padding:12px 14px;border-radius:10px;background:var(--code);color:var(--warn);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 12px}
+ol{margin:0;padding-left:22px}ol li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;font-size:13px}
+code{background:var(--code);padding:1px 6px;border-radius:6px;font-size:.92em}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--dim)}
+@media (max-width:560px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.screen{width:170px;height:170px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="screen"><img src="preview.png" alt="หน้าจอ Claude Meter"></div>
+    <div>
+      <h1>ติดตั้งเฟิร์มแวร์ Claude Meter</h1>
+      <div class="ver">ESP32-C3 Super Mini + จอกลม GC9A01 · เวอร์ชัน <span id="ver">…</span></div>
+      <div class="cta">
+        <esp-web-install-button manifest="manifest.json">
+          <button slot="activate">ติดตั้งเฟิร์มแวร์</button>
+          <div slot="unsupported" class="alert">เบราว์เซอร์นี้ติดตั้งผ่าน USB ไม่ได้ ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ (Windows / Mac / Linux)</div>
+          <div slot="not-allowed" class="alert">ต้องเปิดหน้านี้ผ่าน https หรือ http://localhost เท่านั้น</div>
+        </esp-web-install-button>
+        <div class="note">ใช้ได้กับ Chrome / Edge บนคอมพิวเตอร์ · ใช้สาย USB ที่ส่งข้อมูลได้ (ไม่ใช่สายชาร์จอย่างเดียว)</div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>ขั้นตอน</h2>
+    <ol>
+      <li>เสียบบอร์ด ESP32-C3 เข้าคอมด้วยสาย USB</li>
+      <li>ปิดโปรแกรมอื่นที่ใช้พอร์ตอยู่ก่อน เช่น <code>usage_bridge.py</code> หรือ Serial Monitor</li>
+      <li>กด <b>ติดตั้งเฟิร์มแวร์</b> แล้วเลือกพอร์ต <code>USB JTAG/serial debug unit</code></li>
+      <li>ถ้าถามว่าจะลบข้อมูลในบอร์ดไหม: <b>ลบ</b> = เริ่มใหม่หมด (ต้องตั้ง WiFi และ sessionKey ใหม่) · <b>ไม่ลบ</b> = อัปเดตโดยเก็บการตั้งค่าเดิมไว้</li>
+      <li>รอประมาณ 1 นาทีจนขึ้นว่าติดตั้งเสร็จ บอร์ดจะรีสตาร์ทเอง</li>
+      <li>ถ้าบอร์ดยังไม่มีการตั้ง WiFi: ต่อ WiFi ชื่อ <code>Claude-Meter</code> รหัส <code>claude1234</code> แล้วเปิด <code>192.168.4.1</code> เพื่อตั้งค่า</li>
+      <li>หลังต่อ WiFi บ้านได้แล้ว เข้าเว็บแอปที่ <code>http://claude-meter.local</code></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>การต่อสาย</h2>
+    <table>
+      <tr><th>อุปกรณ์</th><th>ขาอุปกรณ์</th><th>ESP32-C3</th></tr>
+      <tr><td rowspan="7">จอ GC9A01</td><td>VCC / GND</td><td>3.3V / GND</td></tr>
+      <tr><td>SDA (MOSI)</td><td>GPIO20</td></tr>
+      <tr><td>SCL</td><td>GPIO21</td></tr>
+      <tr><td>CS</td><td>GPIO6</td></tr>
+      <tr><td>DC</td><td>GPIO7</td></tr>
+      <tr><td>RST</td><td>GPIO10</td></tr>
+      <tr><td>BLK (ถ้ามี)</td><td>3.3V</td></tr>
+      <tr><td>Buzzer</td><td>+</td><td>GPIO3</td></tr>
+      <tr><td>LED WS2812</td><td>DIN</td><td>GPIO2</td></tr>
+      <tr><td>ปุ่มสัมผัส TTP223</td><td>OUT</td><td>GPIO4</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>แก้ปัญหา</h2>
+    <details><summary>ไม่เจอพอร์ตตอนกดติดตั้ง</summary>
+      <p>เปลี่ยนสาย USB เป็นสายที่ส่งข้อมูลได้ หรือเปลี่ยนช่อง USB แล้วลองใหม่</p></details>
+    <details><summary>ขึ้นว่าเชื่อมต่อไม่ได้ / Failed to open serial port</summary>
+      <p>มีโปรแกรมอื่นใช้พอร์ตอยู่ ปิด <code>usage_bridge.py</code> (หรือ PlatformIO / Arduino Serial Monitor) แล้วกดติดตั้งใหม่</p></details>
+    <details><summary>ติดตั้งค้างหรือไม่ยอมเริ่ม</summary>
+      <p>ถอดสาย กดปุ่ม <b>BOOT</b> บนบอร์ดค้างไว้ แล้วเสียบสายกลับขณะกดอยู่ ปล่อยปุ่ม แล้วกดติดตั้งอีกครั้ง หลังติดตั้งเสร็จให้ถอดเสียบสายหนึ่งครั้ง</p></details>
+    <details><summary>จอดำหลังติดตั้ง</summary>
+      <p>ตรวจสายจอตามตารางด้านบน โดยเฉพาะ SDA/SCL ห้ามสลับกัน และขา BLK ต้องต่อ 3.3V ถ้าจอมีขานี้</p></details>
+  </section>
+  <p class="note" style="text-align:center">โปรเจกต์ส่วนตัวสำหรับดูโควต้าการใช้งาน Claude · ไม่ใช่ผลิตภัณฑ์ทางการของ Anthropic</p>
+</main>
+<script>
+fetch('manifest.json').then(r => r.json()).then(m => { document.getElementById('ver').textContent = m.version; })
+  .catch(() => { document.getElementById('ver').textContent = '-'; });
+</script>
+</body>
+</html>
